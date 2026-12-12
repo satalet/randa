@@ -1,6 +1,6 @@
 # Randa — Scientific Calculator
 
-A polished scientific calculator that runs entirely in the browser. No build step, no dependencies, no tracking — open `index.html` and calculate.
+A polished scientific calculator that runs entirely in the browser. No build step, no dependencies, no tracking.
 
 ## Features
 
@@ -15,19 +15,19 @@ A polished scientific calculator that runs entirely in the browser. No build ste
 
 ## Tech
 
-Single static page: `index.html` + `style.css` + `app.js`, with the math engine in `calc.js` (tokenizer + shunting-yard evaluator, no `eval`).
+Single static page: `index.html` + `style.css` + `app.js`, with the math engine in `calc.js` (tokenizer + precedence parser, no `eval`).
 
 ## Tests
 
 The engine is covered by Node's built-in test runner:
 
 ```bash
-node --test test/
+node --test test/calc.test.mjs
 ```
 
 ## Local use
 
-Open `index.html` in any modern browser, or serve the folder:
+Serve the folder over HTTP so the browser can load the JavaScript modules:
 
 ```bash
 python3 -m http.server 8000
