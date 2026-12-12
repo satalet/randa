@@ -1,4 +1,4 @@
-// Tests for the Randa calculator engine. Run: node --test test/
+// Tests for the Randa calculator engine. Run: node --test test/calc.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculate, formatResult } from '../calc.js';
@@ -83,4 +83,14 @@ test('format', () => {
   assert.equal(formatResult(1024), '1024');
   assert.equal(formatResult(1e15), '1e+15');
   assert.equal(formatResult(-0.5), '-0.5');
+});
+
+test('signed exponents and scientific notation', () => {
+  assert.equal(calculate('-2^2'), -4);
+  assert.equal(calculate('-(2)^2'), -4);
+  assert.equal(calculate('2^-2^2'), 1/16);
+  assert.equal(calculate('1e+15*2'), 2e15);
+  assert.equal(calculate('1e-12*2'), 2e-12);
+  assert.throws(() => calculate('2 3'));
+  assert.throws(() => calculate('1.2.3'));
 });
