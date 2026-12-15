@@ -45,7 +45,7 @@ function commit() {
   try {
     const value = calculate(raw(expression), angleMode);
     const formatted = formatResult(value);
-    history.unshift({ expr: pretty(expression), result: formatted });
+    history.unshift({ expr: pretty(expression), result: formatted, angleMode });
     history = history.slice(0, 60);
     localStorage.setItem('randa-history', JSON.stringify(history));
     lastAnswer = value;
@@ -80,10 +80,14 @@ function clearAll() {
   render();
 }
 
-function toggleAngle() {
-  angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+function setAngleMode(mode) {
+  angleMode = mode;
   angleBtn.textContent = angleMode;
   angleBtn.setAttribute('aria-pressed', angleMode === 'RAD');
+}
+
+function toggleAngle() {
+  setAngleMode(angleMode === 'DEG' ? 'RAD' : 'DEG');
   updatePreview();
 }
 
@@ -102,7 +106,13 @@ function renderHistory() {
     e.className = 'history-expr';
     e.textContent = item.expr;
     e.title = 'Reuse expression';
-    e.addEventListener('click', () => { expression = raw(item.expr); render(); });
+    e.addEventListener('click', () => {
+      if (item.angleMode === 'DEG' || item.angleMode === 'RAD') {
+        setAngleMode(item.angleMode);
+      }
+      expression = raw(item.expr);
+      render();
+    });
     const r = document.createElement('button');
     r.className = 'history-result';
     r.textContent = '= ' + item.result;
