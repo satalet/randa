@@ -3,27 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111522">
 <meta name="description" content="Randa — a polished scientific calculator that runs entirely in your browser.">
 <title>Randa — Scientific Calculator</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=randa2">
 </head>
 <body>
 <main class="stage">
   <header class="brand">
-    <h1>Randa <span class="brand-ar">رنده</span></h1>
-    <p>Scientific Calculator</p>
+    <span class="brand-mark" aria-hidden="true">R</span>
+    <div class="brand-title">
+      <h1>Randa <span class="brand-ar" lang="ar" dir="rtl">رندة</span></h1>
+      <p>Scientific calculator</p>
+    </div>
   </header>
 
   <div class="layout">
     <section class="calculator" id="calculator" aria-label="Calculator">
       <div class="display">
+        <div class="display-head"><span>Angle mode</span><button class="key mode" id="angle-toggle" data-action="angle" aria-pressed="false" title="Toggle degrees / radians">DEG</button></div>
         <div class="expression" id="expression" aria-live="polite">0</div>
         <div class="preview" id="preview"></div>
       </div>
 
-      <div class="pad sci" aria-label="Scientific functions">
-        <button class="key mode" id="angle-toggle" data-action="angle" aria-pressed="false" title="Toggle degrees / radians">DEG</button>
+      <div class="pad sci" role="group" aria-label="Scientific functions">
         <button class="key fn" data-insert="sin(">sin</button>
         <button class="key fn" data-insert="cos(">cos</button>
         <button class="key fn" data-insert="tan(">tan</button>
@@ -47,15 +51,18 @@
         <button class="key fn" data-insert="(">(</button>
         <button class="key fn" data-insert=")">)</button>
 
+        <button class="key fn" data-action="ans" title="Last answer">Ans</button>
+      </div>
+
+      <div class="pad memory" role="group" aria-label="Memory and history">
         <button class="key mem" data-action="mc" title="Memory clear">MC</button>
         <button class="key mem" data-action="mr" title="Memory recall">MR</button>
         <button class="key mem" data-action="m-plus" title="Add to memory">M+</button>
         <button class="key mem" data-action="m-minus" title="Subtract from memory">M−</button>
-        <button class="key mem" data-action="ans" title="Last answer">Ans</button>
+        <button class="key mem history-toggle" data-action="history" aria-controls="history-panel">History</button>
       </div>
 
-      <div class="pad main" aria-label="Number pad">
-        <button class="key ghost" data-action="history" title="History">⏱</button>
+      <div class="pad main" role="group" aria-label="Number pad">
         <button class="key danger" data-action="clear" title="Clear all (Esc)">C</button>
         <button class="key danger" data-action="backspace" title="Backspace">⌫</button>
         <button class="key op" data-insert="÷">÷</button>
@@ -83,15 +90,15 @@
 
     <aside class="history" id="history-panel" aria-label="History">
       <div class="history-head">
-        <h2>History</h2>
+        <h2>Calculation history</h2>
         <button class="history-clear" data-action="history-clear">Clear</button>
       </div>
       <ul id="history-list"></ul>
     </aside>
   </div>
 
-  <footer class="foot">Runs fully offline · nothing leaves your browser</footer>
+  <footer class="foot">Calculations stay in your browser</footer>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=randa2"></script>
 </body>
 </html>
